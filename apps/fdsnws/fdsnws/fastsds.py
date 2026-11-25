@@ -119,7 +119,7 @@ class SDS:
         if rec.end_time <= startt:
             return
 
-        if timeStart >= timeEnd:
+        if recEnd > recStart and timeStart >= timeEnd:
             seiscomp.logging.error(
                 f"{msFile.name}: overlap detected (start={timeStart}, end={timeEnd})"
             )

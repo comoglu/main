@@ -35,6 +35,11 @@ ADD_TEST(
 	COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test-availability.py
 )
 
+ADD_TEST(
+	NAME test_fdsnws_fastsds
+	COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test-fastsds.py
+)
+
 SET(DATADIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
 
 # Set the system and user configuration directories with respect to the
@@ -47,5 +52,6 @@ SET_TESTS_PROPERTIES(
 	test_fdsnws_station_precision
 	test_fdsnws_dataselect
 	test_fdsnws_availability
+	test_fdsnws_fastsds
 	PROPERTIES ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1;LD_LIBRARY_PATH=${PROJECT_BINARY_DIR}/lib;PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}:${PROJECT_BINARY_DIR}/lib/python;SEISCOMP_ROOT=${DATADIR};SEISCOMP_LOCAL_CONFIG=${CMAKE_CURRENT_BINARY_DIR}/.seiscomp")
 
